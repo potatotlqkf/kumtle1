@@ -1,0 +1,6 @@
+{
+  "name": "꿈틀",
+  "description": "산모의 일상 태교를 가이드하는 동반자이자 AI를 활용한 우리 아기 얼굴 상상 및 따뜻한 맞춤형 교감 서비스입니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
