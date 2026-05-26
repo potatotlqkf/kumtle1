@@ -586,6 +586,7 @@ export default function App() {
         ...prev,
         points: prev.points + 30
       }));
+      showToast("일지 저장 성공 📝", "오늘의 소중한 태교 일기가 일지에 저장되었습니다! ✨ (+30 XP) 🌸", "success");
       setRecentCompletedTaskTitle(`소중한 오늘의 태교 일기 등록 완료! 📝`);
       setRecentTaskPoints(30);
       setShowConfetti(true);
