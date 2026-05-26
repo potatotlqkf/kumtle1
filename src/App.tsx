@@ -102,7 +102,17 @@ export default function App() {
     const saved = localStorage.getItem("kkumteul_user_stats");
     if (saved) {
       try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          return {
+            points: typeof parsed.points === "number" ? parsed.points : 200,
+            completedTasks: Array.isArray(parsed.completedTasks) ? parsed.completedTasks : [],
+            completedHistory: (parsed.completedHistory && typeof parsed.completedHistory === "object") ? parsed.completedHistory : {},
+            purchasedItems: Array.isArray(parsed.purchasedItems) ? parsed.purchasedItems : [],
+            gestationalWeek: typeof parsed.gestationalWeek === "number" ? parsed.gestationalWeek : 12,
+            babyNickname: typeof parsed.babyNickname === "string" ? parsed.babyNickname : "",
+          };
+        }
       } catch (e) {
         // Fallback
       }
@@ -1617,8 +1627,8 @@ export default function App() {
                           const cellDateStr = `${calendarYear}-${String(calendarMonth + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
                           const isCellSelected = cellDateStr === selectedCalendarDateStr;
                           const isCellToday = cellDateStr === getTodayDateString();
-                          const cellDiary = diaries[cellDateStr];
-                          const hasCompletedTasks = userStats.completedHistory[cellDateStr]?.length > 0;
+                          const cellDiary = diaries?.[cellDateStr];
+                          const hasCompletedTasks = (userStats.completedHistory?.[cellDateStr]?.length ?? 0) > 0;
 
                           return (
                             <button
